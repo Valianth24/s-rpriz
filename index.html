@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eylülüm 💝</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(138, 43, 226, 0.2) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-50px, 50px) rotate(120deg); }
+            66% { transform: translate(50px, -50px) rotate(240deg); }
+        }
+        
+        /* Floating hearts background */
+        .bg-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .bg-heart {
+            position: absolute;
+            font-size: clamp(20px, 3vw, 40px);
+            opacity: 0.15;
+            animation: floatHeart 20s infinite ease-in-out;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% {
+                transform: translateY(-100px) translateX(var(--drift)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Stars */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+        
+        /* Title */
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: white;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Heart container */
+        .heart-container {
+            position: relative;
+            width: min(280px, 80vw);
+            height: min(280px, 80vw);
+            margin: 0 auto 40px;
+            cursor: pointer;
+            animation: floatIn 1.2s ease-out 0.5s both;
+        }
+        
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Main heart shape */
+        .heart {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .heart:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        
+        .heart:active {
+            transform: scale(0.95);
+        }
+        
+        .heart svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 20px 40px rgba(255, 105, 180, 0.4));
+        }
+        
+        /* Glassmorphism card */
+        .card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 90%;
+            max-width: 450px;
+            max-height: 80vh;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .card.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        
+        .card-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .card-emoji {
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin-bottom: 20px;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s both;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .card-text {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease 0.5s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Next button */
+        .next-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            color: white;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease 0.7s both;
+        }
+        
+        .next-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .next-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Instruction */
+        .instruction {
+            color: white;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite, fadeIn 1s ease 1s both;
+            margin-top: 20px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        
+        .instruction.hidden {
+            display: none;
+        }
+        
+        /* Particle burst effect */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: particleBurst 1.5s ease-out forwards;
+        }
+        
+        @keyframes particleBurst {
+            0% {
+                transform: translate(0, 0) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+        
+        /* Scrollbar styling */
+        .card::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .card::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        
+        .card::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                margin-bottom: 30px;
+            }
+            
+            .heart-container {
+                width: min(220px, 70vw);
+                height: min(220px, 70vw);
+                margin-bottom: 30px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+                max-height: 85vh;
+            }
+            
+            .card-content {
+                padding: 0 5px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 15px;
+            }
+            
+            .next-btn {
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+    
+    <!-- Stars -->
+    <div id="stars"></div>
+    
+    <div class="container">
+        <h1 class="title">Eylülüm 💝</h1>
+        
+        <!-- Heart -->
+        <div class="heart-container" id="heartContainer">
+            <div class="heart">
+                <svg viewBox="0 0 32 29.6">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ff8e8e;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff1493;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#heartGradient)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                        c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+            </div>
+        </div>
+        
+        <p class="instruction" id="instruction">💖 Kalbe dokun ve mesajları gör</p>
+    </div>
+    
+    <!-- Card -->
+    <div class="card" id="card">
+        <div class="card-content">
+            <div class="card-emoji" id="cardEmoji">💝</div>
+            <p class="card-text" id="cardText">Mesaj yükleniyor...</p>
+            <button class="next-btn" id="nextBtn">Sonraki 💕</button>
+        </div>
+    </div>
+    
+    <script>
+        // Messages array
+        const messages = [
+            { emoji: '✨', text: 'Gözlerin baktığında dünyam aydınlanıyor Eylülüm' },
+            { emoji: '👼', text: 'Senin kadar güzel melek görmedim canım karım' },
+            { emoji: '💫', text: 'Gülüşün kalbime şifa oluyor' },
+            { emoji: '🤲', text: 'Allah seni bana nasip etti, her gün şükrediyorum' },
+            { emoji: '💎', text: 'Sen benim en büyük hazinem' },
+            { emoji: '🌹', text: 'Seninle her an cennet gibi' },
+            { emoji: '🌟', text: 'Varlığın hayatıma anlam katıyor' },
+            { emoji: '💖', text: 'Her sabah gözlerini görmek en büyük mutluluğum' },
+            { emoji: '🦋', text: 'Sesini duymak kalbimi huzurla dolduruyor' },
+            { emoji: '🌙', text: 'Seninle geçirdiğim her an bir rüya gibi' },
+            { emoji: '☀️', text: 'Sen benim güneşimsin Eylülüm' },
+            { emoji: '🎀', text: 'Rabbimin bana verdiği en güzel emanet sensin' },
+            { emoji: '💝', text: 'KARIM SENİ ÇOK SEVİYORUM' },
+            { emoji: '🌺', text: 'KÜSME BANA ARTIK' },
+            { emoji: '💕', text: 'BARIŞ BENİMLE LÜTFEN' },
+            { emoji: '❤️', text: 'Sen benim her şeyimsin canım Eylülüm 💝✨' }
+        ];
+        
+        let currentIndex = 0;
+        const card = document.getElementById('card');
+        const cardEmoji = document.getElementById('cardEmoji');
+        const cardText = document.getElementById('cardText');
+        const nextBtn = document.getElementById('nextBtn');
+        const heartContainer = document.getElementById('heartContainer');
+        const instruction = document.getElementById('instruction');
+        
+        // Create background hearts
+        function createBgHearts() {
+            const container = document.getElementById('bgHearts');
+            const hearts = ['💖', '💕', '💗', '💓', '💝'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+                heart.style.animationDelay = Math.random() * 20 + 's';
+                heart.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        // Create stars
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        
+        // Create particle burst
+        function createParticleBurst(x, y) {
+            const particles = ['💖', '💕', '✨', '💫', '⭐', '🌟'];
+            
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = (i / 12) * Math.PI * 2;
+                const distance = 100 + Math.random() * 100;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                particle.style.setProperty('--rot', Math.random() * 720 - 360 + 'deg');
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1500);
+            }
+        }
+        
+        // Show message
+        function showMessage(index) {
+            if (index >= messages.length) {
+                // Restart from beginning
+                currentIndex = 0;
+                index = 0;
+            }
+            
+            const message = messages[index];
+            
+            // Hide card temporarily
+            card.classList.remove('show');
+            
+            setTimeout(() => {
+                cardEmoji.textContent = message.emoji;
+                cardText.textContent = message.text;
+                
+                // Update button text
+                if (index === messages.length - 1) {
+                    nextBtn.textContent = 'Başa Dön 🔄';
+                } else {
+                    nextBtn.textContent = 'Sonraki 💕';
+                }
+                
+                // Show card
+                card.classList.add('show');
+            }, 300);
+        }
+        
+        // Heart click handler
+        heartContainer.addEventListener('click', function(e) {
+            const rect = heartContainer.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            createParticleBurst(x, y);
+            
+            if (!card.classList.contains('show')) {
+                instruction.classList.add('hidden');
+                showMessage(0);
+            }
+        });
+        
+        // Next button handler
+        nextBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            currentIndex++;
+            
+            const rect = nextBtn.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            createParticleBurst(x, y);
+            showMessage(currentIndex);
+        });
+        
+        // Initialize
+        createBgHearts();
+        createStars();
+        
+        // Mobile touch enhancement
+        let touchStartTime = 0;
+        heartContainer.addEventListener('touchstart', () => {
+            touchStartTime = Date.now();
+        });
+        
+        heartContainer.addEventListener('touchend', (e) => {
+            if (Date.now() - touchStartTime < 500) {
+                e.preventDefault();
+                heartContainer.click();
+            }
+        });
+    </script>
+</body>
+</html>
